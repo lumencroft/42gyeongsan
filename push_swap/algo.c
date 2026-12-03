@@ -18,7 +18,6 @@ static int	find(int *s, int n, int want_max)
 	return (best);
 }
 
-/* 1단계: O(n^2) 선택 정렬 (5개 이하 구간 최적화 포함) */
 void	simple_sort(t_ps *p)
 {
 	int	pos;
@@ -44,7 +43,6 @@ void	simple_sort(t_ps *p)
 		pa(p);
 }
 
-/* b에서 최댓값을 올리는 회전 도중 2순위(max_val - 1) 가로채기 회수 */
 static void	pull_chunks(t_ps *p)
 {
 	int	pos;
