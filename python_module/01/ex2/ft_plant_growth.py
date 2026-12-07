@@ -1,14 +1,19 @@
 class Plant:
-    def show(self):
+    name: str
+    height: float
+    days: int
+    growth_rate: float
+
+    def show(self) -> None:
         print(
             f"{self.name}: {self.height:.1f}cm, "
             f"{self.days} days old"
         )
 
-    def grow(self):
+    def grow(self) -> None:
         self.height += self.growth_rate
 
-    def age(self):
+    def age(self) -> None:
         self.days += 1
 
 
