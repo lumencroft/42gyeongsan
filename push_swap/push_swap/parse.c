@@ -3,8 +3,8 @@
 static int	read_int(char **s, int *out)
 {
 	long long	v;
-	int		sign;
-	int		digits;
+	int			sign;
+	int			digits;
 
 	v = 0;
 	sign = 1;

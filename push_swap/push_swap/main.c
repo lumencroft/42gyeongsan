@@ -39,12 +39,12 @@ static void	run_sort(t_ps *p, int regime)
 {
 	if (is_sorted(p))
 		return ;
-	if (regime == SIMPLE)
+	if (regime == SIMPLE || p->na <= 5)
 		simple_sort(p);
 	else if (regime == MEDIUM)
 		chunk_sort(p);
 	else
-		radix_sort(p);
+		quick_sort(p);
 }
 
 int	main(int argc, char **argv)

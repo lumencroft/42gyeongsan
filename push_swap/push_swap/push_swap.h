@@ -30,6 +30,22 @@ enum e_mode
 	ADAPTIVE
 };
 
+/* the four places a group of numbers can sit (complex.c) */
+enum e_end
+{
+	TOP_A,
+	BOT_A,
+	TOP_B,
+	BOT_B
+};
+
+typedef struct s_seg
+{
+	int	loc;
+	int	lo;
+	int	size;
+}	t_seg;
+
 typedef struct s_ps
 {
 	int	*a;
@@ -39,6 +55,9 @@ typedef struct s_ps
 	int	cnt[NOPS];
 }	t_ps;
 
+/* flags.c */
+int		parse_flags(int argc, char **argv, int *strat, int *bench);
+
 /* parse.c */
 int		parse(t_ps *p, int argc, char **argv);
 
@@ -47,35 +66,29 @@ int		to_rank(t_ps *p);
 int		is_sorted(t_ps *p);
 double	disorder(t_ps *p);
 
-/* ops_*.c */
-void	sa(t_ps *p);
-void	sb(t_ps *p);
-void	ss(t_ps *p);
-void	pa(t_ps *p);
-void	pb(t_ps *p);
-void	ra(t_ps *p);
-void	rb(t_ps *p);
-void	rr(t_ps *p);
-void	rra(t_ps *p);
-void	rrb(t_ps *p);
-void	rrr(t_ps *p);
-
-void	print_op(t_ps *p, int op);
+/* moves.c */
 void	swap(int *s, int n);
 void	rot(int *s, int n);
 void	rrot(int *s, int n);
 void	push(int *from, int *nf, int *to, int *nt);
 
-/* algo.c */
+/* ops.c */
+void	put_name(int fd, int op);
+void	apply(t_ps *p, int op);
+void	do_op(t_ps *p, int op);
+
+/* sort_utils.c */
+int		offset(int i, int n);
+int		cost(int x, int y);
+void	repeat(t_ps *p, int op, int times);
+void	sort_top(t_ps *p, int n);
+
+/* simple.c, medium.c, complex.c */
 void	simple_sort(t_ps *p);
 void	chunk_sort(t_ps *p);
-void	radix_sort(t_ps *p);
-
-/* flags.c */
-int		parse_flags(int argc, char **argv, int *strat, int *bench);
+void	quick_sort(t_ps *p);
 
 /* bench.c */
-void	err_str(char *s);
-void	err_num(int n);
+void	print_bench(t_ps *p, int strat, int regime, double d);
 
 #endif

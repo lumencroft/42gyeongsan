@@ -1,23 +1,5 @@
 #include "push_swap.h"
 
-void	print_op(t_ps *p, int op)
-{
-	const char	*s;
-	int			len;
-	int			off;
-
-	s = "sa\nsb\nss\npa\npb\nra\nrb\nrr\nrra\nrrb\nrrr\n";
-	len = 3;
-	off = op * 3;
-	if (op >= RRA)
-	{
-		len = 4;
-		off = 24 + (op - RRA) * 4;
-	}
-	p->cnt[op]++;
-	write(1, s + off, len);
-}
-
 void	swap(int *s, int n)
 {
 	int	t;
@@ -66,24 +48,13 @@ void	rrot(int *s, int n)
 void	push(int *from, int *nf, int *to, int *nt)
 {
 	int	x;
-	int	i;
 
 	if (!*nf)
 		return ;
 	x = from[0];
-	i = 0;
-	while (i < *nf - 1)
-	{
-		from[i] = from[i + 1];
-		i++;
-	}
+	rot(from, *nf);
 	(*nf)--;
-	i = *nt;
-	while (i > 0)
-	{
-		to[i] = to[i - 1];
-		i--;
-	}
-	to[0] = x;
 	(*nt)++;
+	rrot(to, *nt);
+	to[0] = x;
 }

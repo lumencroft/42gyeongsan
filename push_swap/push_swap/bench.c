@@ -40,19 +40,14 @@ static void	print_strategy(int strat, int regime)
 
 static void	print_ops(t_ps *p)
 {
-	char	*s;
-	int		i;
+	int	i;
 
-	s = "sa\0sb\0ss\0pa\0pb\0ra\0rb\0rr\0rra\0rrb\0rrr";
 	i = 0;
 	while (i < NOPS)
 	{
 		if (i == SA || i == RA)
 			err_str("[bench] ");
-		err_str(s);
-		while (*s)
-			s++;
-		s++;
+		put_name(2, i);
 		err_str(": ");
 		err_num(p->cnt[i]);
 		if (i == PB || i == RRR)
