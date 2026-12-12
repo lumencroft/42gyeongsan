@@ -45,6 +45,10 @@ void	rrot(int *s, int n)
 	s[0] = t;
 }
 
+/*
+** x is the top of `from`. rot sends it to the old last slot, which n--
+** then drops; rrot moves the new last slot of `to` to the top for x.
+*/
 void	push(int *from, int *nf, int *to, int *nt)
 {
 	int	x;

@@ -79,11 +79,8 @@ int	parse(t_ps *p, int argc, char **argv)
 	i = 1;
 	while (i < argc)
 	{
-		if (argv[i][0] != '-' || argv[i][1] != '-')
-		{
-			if (!parse_arg(p, argv[i]))
-				return (0);
-		}
+		if (!is_flag(argv[i]) && !parse_arg(p, argv[i]))
+			return (0);
 		i++;
 	}
 	return (to_rank(p));

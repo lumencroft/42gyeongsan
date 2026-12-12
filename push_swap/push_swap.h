@@ -56,6 +56,7 @@ typedef struct s_ps
 }	t_ps;
 
 /* flags.c */
+int		is_flag(char *s);
 int		parse_flags(int argc, char **argv, int *strat, int *bench);
 
 /* parse.c */
@@ -73,6 +74,8 @@ void	rrot(int *s, int n);
 void	push(int *from, int *nf, int *to, int *nt);
 
 /* ops.c */
+char	*op_name(int op);
+int		op_len(int op);
 void	put_name(int fd, int op);
 void	apply(t_ps *p, int op);
 void	do_op(t_ps *p, int op);
@@ -83,7 +86,8 @@ int		cost(int x, int y);
 void	repeat(t_ps *p, int op, int times);
 void	sort_top(t_ps *p, int n);
 
-/* simple.c, medium.c, complex.c */
+/* small.c, simple.c, medium.c, complex.c */
+void	small_sort(t_ps *p);
 void	simple_sort(t_ps *p);
 void	chunk_sort(t_ps *p);
 void	quick_sort(t_ps *p);

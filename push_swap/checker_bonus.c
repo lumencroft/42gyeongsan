@@ -3,18 +3,16 @@
 /* the code of the instruction `line`, or -1 if there is no such one */
 static int	find_op(char *line, int len)
 {
-	char	*names;
-	int		op;
-	int		i;
+	int	op;
+	int	i;
 
-	names = "sa  sb  ss  pa  pb  ra  rb  rr  rra rrb rrr ";
 	op = 0;
 	while (op < NOPS)
 	{
 		i = 0;
-		while (i < len && line[i] == names[op * 4 + i])
+		while (i < len && line[i] == op_name(op)[i])
 			i++;
-		if (i == len && len == 2 + (op >= RRA))
+		if (i == len && len == op_len(op))
 			return (op);
 		op++;
 	}
@@ -74,7 +72,7 @@ static int	load(t_ps *p, int argc, char **argv)
 	i = 1;
 	while (i < argc)
 	{
-		if (argv[i][0] == '-' && argv[i][1] == '-')
+		if (is_flag(argv[i]))
 			return (0);
 		i++;
 	}

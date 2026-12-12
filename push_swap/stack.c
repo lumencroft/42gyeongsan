@@ -1,5 +1,6 @@
 #include "push_swap.h"
 
+/* rank = how many numbers are smaller; -1 if a[i] has a duplicate */
 static int	rank_of(t_ps *p, int i)
 {
 	int	j;
@@ -18,6 +19,7 @@ static int	rank_of(t_ps *p, int i)
 	return (r);
 }
 
+/* a[i] -> rank (0..n-1), built in the unused b; returns 0 on a duplicate */
 int	to_rank(t_ps *p)
 {
 	int	i;

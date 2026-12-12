@@ -34,6 +34,12 @@ static int	set_flag(char *s, int *strat, int *bench)
 	return (1);
 }
 
+/* an argument starting with `--` is an option, never a number */
+int	is_flag(char *s)
+{
+	return (s[0] == '-' && s[1] == '-');
+}
+
 int	parse_flags(int argc, char **argv, int *strat, int *bench)
 {
 	int	i;
@@ -41,8 +47,7 @@ int	parse_flags(int argc, char **argv, int *strat, int *bench)
 	i = 1;
 	while (i < argc)
 	{
-		if (argv[i][0] == '-' && argv[i][1] == '-'
-			&& !set_flag(argv[i], strat, bench))
+		if (is_flag(argv[i]) && !set_flag(argv[i], strat, bench))
 			return (0);
 		i++;
 	}

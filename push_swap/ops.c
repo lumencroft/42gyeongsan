@@ -1,12 +1,19 @@
 #include "push_swap.h"
 
 /* every name is padded to 4 chars, so name number `op` starts at op * 4 */
+char	*op_name(int op)
+{
+	return ("sa  sb  ss  pa  pb  ra  rb  rr  rra rrb rrr " + op * 4);
+}
+
+int	op_len(int op)
+{
+	return (2 + (op >= RRA));
+}
+
 void	put_name(int fd, int op)
 {
-	char	*names;
-
-	names = "sa  sb  ss  pa  pb  ra  rb  rr  rra rrb rrr ";
-	write(fd, names + op * 4, 2 + (op >= RRA));
+	write(fd, op_name(op), op_len(op));
 }
 
 void	apply(t_ps *p, int op)

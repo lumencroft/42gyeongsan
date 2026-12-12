@@ -35,11 +35,14 @@ static int	pick_regime(int strat, double d)
 	return (COMPLEX);
 }
 
-static void	run_sort(t_ps *p, int regime)
+/* tiny inputs go to small_sort, unless a strategy flag forces another one */
+static void	run_sort(t_ps *p, int strat, int regime)
 {
 	if (is_sorted(p))
 		return ;
-	if (regime == SIMPLE || p->na <= 5)
+	if (p->na <= 5 && (strat == AUTO || strat == ADAPTIVE))
+		small_sort(p);
+	else if (regime == SIMPLE)
 		simple_sort(p);
 	else if (regime == MEDIUM)
 		chunk_sort(p);
@@ -66,7 +69,7 @@ int	main(int argc, char **argv)
 		return (fail(&p));
 	d = disorder(&p);
 	regime = pick_regime(strat, d);
-	run_sort(&p, regime);
+	run_sort(&p, strat, regime);
 	if (bench)
 		print_bench(&p, strat, regime, d);
 	free(p.a);

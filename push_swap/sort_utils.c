@@ -3,19 +3,19 @@
 /* rotations that bring index i of n numbers to the top (negative: reverse) */
 int	offset(int i, int n)
 {
-	if (i <= n / 2)
-		return (i);
-	return (i - n);
+	if (i > n / 2)
+		i -= n;
+	return (i);
 }
 
 static int	dist(int x)
 {
 	if (x < 0)
-		return (-x);
+		x = -x;
 	return (x);
 }
 
-/* ops for x rotations of a and y of b, where one rr / rrr counts for both */
+/* ops for x rotations of a and y of b: one rr / rrr counts for both */
 int	cost(int x, int y)
 {
 	return ((dist(x) + dist(y) + dist(x - y)) / 2);
