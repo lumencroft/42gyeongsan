@@ -65,7 +65,11 @@ int		parse(t_ps *p, int argc, char **argv);
 /* stack.c */
 int		to_rank(t_ps *p);
 int		is_sorted(t_ps *p);
+
+/* strategy.c */
 double	disorder(t_ps *p);
+int		pick_regime(int strat, double d);
+void	run_sort(t_ps *p, int strat, int regime);
 
 /* moves.c */
 void	swap(int *s, int n);

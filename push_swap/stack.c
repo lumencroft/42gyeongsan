@@ -56,30 +56,3 @@ int	is_sorted(t_ps *p)
 	}
 	return (1);
 }
-
-double	disorder(t_ps *p)
-{
-	long	wrong;
-	long	total;
-	int		i;
-	int		j;
-
-	wrong = 0;
-	total = 0;
-	i = 0;
-	while (i < p->na)
-	{
-		j = i + 1;
-		while (j < p->na)
-		{
-			total++;
-			if (p->a[i] > p->a[j])
-				wrong++;
-			j++;
-		}
-		i++;
-	}
-	if (!total)
-		return (0);
-	return ((double)wrong / total);
-}
