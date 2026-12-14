@@ -40,27 +40,6 @@ static void	rotate_both(t_ps *p, int x, int y)
 	repeat(p, RRB, -y);
 }
 
-/* 0 to the top, then keep the ascending chain in a and push the rest to b */
-static void	push_out_of_order(t_ps *p)
-{
-	int	n;
-	int	last;
-
-	n = p->na;
-	last = -1;
-	rotate_both(p, offset(target(p, 0), p->na), 0);
-	while (n--)
-	{
-		if (p->a[0] > last)
-		{
-			last = p->a[0];
-			do_op(p, RA);
-		}
-		else
-			do_op(p, PB);
-	}
-}
-
 /* insert the number of b that costs the fewest operations into a */
 static void	insert_cheapest(t_ps *p)
 {
@@ -86,10 +65,12 @@ static void	insert_cheapest(t_ps *p)
 	do_op(p, PA);
 }
 
-/* O(n^2) insertion sort: keep the ascending chain from 0, insert the rest */
+/* O(n^2) insertion sort: keep 3 in a, then insert the cheapest of b */
 void	simple_sort(t_ps *p)
 {
-	push_out_of_order(p);
+	while (p->na > 3)
+		do_op(p, PB);
+	sort_top(p, p->na);
 	while (p->nb)
 		insert_cheapest(p);
 	rotate_both(p, offset(target(p, 0), p->na), 0);
