@@ -2,10 +2,10 @@ NAME	= push_swap
 BONUS	= checker
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
-SRCS	= main.c flags.c parse.c stack.c strategy.c moves.c ops.c bench.c \
-		sort_utils.c small.c simple.c medium.c complex.c
+SRCS	= main.c flags.c setup.c moves.c ops.c bench.c \
+		simple.c medium.c complex.c
 OBJS	= $(SRCS:.c=.o)
-B_OBJS	= checker_bonus.o flags.o parse.o stack.o moves.o ops.o
+B_OBJS	= checker_bonus.o setup.o moves.o ops.o
 
 all: $(NAME)
 

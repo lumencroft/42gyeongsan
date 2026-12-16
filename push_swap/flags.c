@@ -12,44 +12,35 @@ static int	eq(char *a, char *b)
 
 static int	set_flag(char *s, int *strat, int *bench)
 {
-	int	v;
-
-	v = 0;
 	if (eq(s, "--bench"))
 	{
 		*bench = 1;
 		return (1);
 	}
-	if (eq(s, "--simple"))
-		v = SIMPLE;
-	else if (eq(s, "--medium"))
-		v = MEDIUM;
-	else if (eq(s, "--complex"))
-		v = COMPLEX;
-	else if (eq(s, "--adaptive"))
-		v = ADAPTIVE;
-	if (!v || *strat)
+	if (*strat)
 		return (0);
-	*strat = v;
-	return (1);
+	if (eq(s, "--simple"))
+		*strat = SIMPLE;
+	else if (eq(s, "--medium"))
+		*strat = MEDIUM;
+	else if (eq(s, "--complex"))
+		*strat = COMPLEX;
+	else if (eq(s, "--adaptive"))
+		*strat = ADAPTIVE;
+	return (*strat != 0);
 }
 
-/* an argument starting with `--` is an option, never a number */
-int	is_flag(char *s)
-{
-	return (s[0] == '-' && s[1] == '-');
-}
-
+/* flags come first; returns the index of the first number */
 int	parse_flags(int argc, char **argv, int *strat, int *bench)
 {
 	int	i;
 
+	*strat = 0;
+	*bench = 0;
 	i = 1;
-	while (i < argc)
-	{
-		if (is_flag(argv[i]) && !set_flag(argv[i], strat, bench))
-			return (0);
+	while (i < argc && set_flag(argv[i], strat, bench))
 		i++;
-	}
-	return (1);
+	if (!*strat)
+		*strat = ADAPTIVE;
+	return (i);
 }

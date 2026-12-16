@@ -3,7 +3,7 @@
 /* every name is padded to 4 chars, so name number `op` starts at op * 4 */
 char	*op_name(int op)
 {
-	return ("sa  sb  ss  pa  pb  ra  rb  rr  rra rrb rrr " + op * 4);
+	return (&"sa  sb  ss  pa  pb  ra  rb  rr  rra rrb rrr "[op * 4]);
 }
 
 int	op_len(int op)

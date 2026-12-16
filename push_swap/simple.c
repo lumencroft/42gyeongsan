@@ -1,77 +1,61 @@
 #include "push_swap.h"
 
-/* index in a of the number that comes right after x, going around */
-static int	target(t_ps *p, int x)
+static	void	repeat(t_ps *p, int op, int times)
 {
-	int	n;
-	int	j;
-	int	best;
-
-	n = p->na + p->nb;
-	best = 0;
-	j = 1;
-	while (j < p->na)
-	{
-		if ((p->a[j] - x + n) % n < (p->a[best] - x + n) % n)
-			best = j;
-		j++;
-	}
-	return (best);
+	while (times-- > 0)
+		do_op(p, op);
 }
 
-/* rotate a by x and b by y: together first (rr / rrr), then the rest */
-static void	rotate_both(t_ps *p, int x, int y)
+/* sort the top n (3 or fewer) numbers of a */
+void	sort_top(t_ps *p, int n)
 {
-	while (x > 0 && y > 0)
+	if (n == 3 && p->a[0] > p->a[1] && p->a[0] > p->a[2])
 	{
-		do_op(p, RR);
-		x--;
-		y--;
+		if (p->na == 3)
+			do_op(p, RA);
+		else
+			do_op(p, SA);
 	}
-	while (x < 0 && y < 0)
+	if (n == 3 && p->a[1] > p->a[0] && p->a[1] > p->a[2])
 	{
-		do_op(p, RRR);
-		x++;
-		y++;
+		if (p->na == 3)
+			do_op(p, RRA);
+		else
+		{
+			do_op(p, RA);
+			do_op(p, SA);
+			do_op(p, RRA);
+		}
 	}
-	repeat(p, RA, x);
-	repeat(p, RRA, -x);
-	repeat(p, RB, y);
-	repeat(p, RRB, -y);
+	if (n >= 2 && p->a[0] > p->a[1])
+		do_op(p, SA);
 }
 
-/* insert the number of b that costs the fewest operations into a */
-static void	insert_cheapest(t_ps *p)
+/* index in a of the number with rank x */
+static int	find(t_ps *p, int x)
 {
 	int	i;
-	int	best;
-	int	min;
-	int	c;
 
-	best = 0;
-	min = INT_MAX;
 	i = 0;
-	while (i < p->nb)
-	{
-		c = cost(offset(target(p, p->b[i]), p->na), offset(i, p->nb));
-		if (c < min)
-		{
-			min = c;
-			best = i;
-		}
+	while (p->a[i] != x)
 		i++;
-	}
-	rotate_both(p, offset(target(p, p->b[best]), p->na), offset(best, p->nb));
-	do_op(p, PA);
+	return (i);
 }
 
-/* O(n^2) insertion sort: keep 3 in a, then insert the cheapest of b */
+/* O(n^2) selection sort: send 0, 1, ... to b, sort the last 3, take back */
 void	simple_sort(t_ps *p)
 {
+	int	i;
+
 	while (p->na > 3)
+	{
+		i = find(p, p->nb);
+		if (i <= p->na / 2)
+			repeat(p, RA, i);
+		else
+			repeat(p, RRA, p->na - i);
 		do_op(p, PB);
+	}
 	sort_top(p, p->na);
-	while (p->nb)
-		insert_cheapest(p);
-	rotate_both(p, offset(target(p, 0), p->na), 0);
+	repeat(p, PA, p->nb);
 }

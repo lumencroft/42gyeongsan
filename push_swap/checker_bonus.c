@@ -60,25 +60,6 @@ static int	run(t_ps *p)
 	return (got == 0);
 }
 
-/* parse the numbers; push_swap's flags are not accepted here */
-static int	load(t_ps *p, int argc, char **argv)
-{
-	int	i;
-
-	p->a = NULL;
-	p->b = NULL;
-	p->na = 0;
-	p->nb = 0;
-	i = 1;
-	while (i < argc)
-	{
-		if (is_flag(argv[i]))
-			return (0);
-		i++;
-	}
-	return (parse(p, argc, argv));
-}
-
 int	main(int argc, char **argv)
 {
 	t_ps	p;
@@ -86,10 +67,10 @@ int	main(int argc, char **argv)
 
 	if (argc < 2)
 		return (0);
-	ok = (load(&p, argc, argv) && run(&p));
+	ok = (parse(&p, argc, argv, 1) && run(&p));
 	if (!ok)
 		write(2, "Error\n", 6);
-	else if (p.nb == 0 && is_sorted(&p))
+	else if (p.nb == 0 && !disorder(&p))
 		write(1, "OK\n", 3);
 	else
 		write(1, "KO\n", 3);
