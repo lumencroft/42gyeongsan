@@ -82,7 +82,7 @@ int	main(int argc, char **argv)
 	ok = (parse(&p, argc, argv, 1) && run(&p));
 	if (!ok)
 		write(2, "Error\n", 6);
-	else if (p.nb == 0 && !disorder(&p))
+	else if (p.nb == 0 && disorder(&p) == 0)
 		write(1, "OK\n", 3);
 	else
 		write(1, "KO\n", 3);
