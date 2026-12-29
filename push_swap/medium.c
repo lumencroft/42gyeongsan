@@ -3,70 +3,65 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: donkim <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: sulee2 <sulee2@student.42gyeongsan.kr      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 16:02:25 by donkim            #+#    #+#             */
-/*   Updated: 2026/12/16 16:02:25 by donkim           ###   ########.fr       */
+/*   Created: 2026/12/26 15:05:43 by sulee2            #+#    #+#             */
+/*   Updated: 2026/12/26 15:05:43 by sulee2           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	find_max(int *s, int n)
+/*
+** Bring b back to a, biggest rank (nb - 1) first.
+** If we meet the second biggest (max - 1) on the way, pa it early.
+** After pa of max, use sa to fix the order of the two.
+*/
+static void	pull_back(t_ps *p)
 {
-	int	i;
-	int	best;
-
-	best = 0;
-	i = 1;
-	while (i < n)
-	{
-		if (s[i] > s[best])
-			best = i;
-		i++;
-	}
-	return (best);
-}
-
-/* pull the maximum first; grab max - 1 on the way and fix it with sa */
-static void	pull_chunks(t_ps *p)
-{
-	int	pos;
-	int	max_val;
-	int	swapped;
-	int	up;
+	int	max;
+	int	op;
+	int	held;
 
 	while (p->nb)
 	{
-		pos = find_max(p->b, p->nb);
-		max_val = p->b[pos];
-		up = (pos <= p->nb / 2);
-		swapped = 0;
-		while (p->b[0] != max_val)
+		max = p->nb - 1;
+		op = RRB;
+		if (find(p->b, max) <= p->nb / 2)
+			op = RB;
+		held = 0;
+		while (p->b[0] != max)
 		{
-			if (!swapped && p->b[0] == max_val - 1 && ++swapped)
+			if (!held && p->b[0] == max - 1)
+			{
 				do_op(p, PA);
-			else if (up)
-				do_op(p, RB);
+				held = 1;
+			}
 			else
-				do_op(p, RRB);
+				do_op(p, op);
 		}
 		do_op(p, PA);
-		if (swapped)
+		if (held)
 			do_op(p, SA);
 	}
 }
 
-/* O(n*sqrt(n)): push a sliding window of ranks to b (rr = ra + rb) */
+/*
+** Chunk sort, O(n * sqrt(n)): push only ranks <= nb + off to b
+** (off is about 1.4 * sqrt(n)). Ranks below nb go to the bottom of b.
+** Pushed ranks keep growing, so big numbers end up at both ends of b.
+** With 5 numbers or less, simple sort needs fewer ops.
+*/
 void	chunk_sort(t_ps *p)
 {
-	int	r;
 	int	off;
 
-	r = 0;
-	while ((r + 1) * (r + 1) <= p->na)
-		r++;
-	off = r * 14 / 10;
+	if (p->na <= 5)
+		return (simple_sort(p));
+	off = 0;
+	while ((off + 1) * (off + 1) <= p->na)
+		off++;
+	off = off * 14 / 10;
 	while (p->na)
 	{
 		if (p->a[0] > p->nb + off)
@@ -83,5 +78,5 @@ void	chunk_sort(t_ps *p)
 			}
 		}
 	}
-	pull_chunks(p);
+	pull_back(p);
 }

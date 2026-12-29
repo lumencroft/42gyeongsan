@@ -3,22 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   simple.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: donkim <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: sulee2 <sulee2@student.42gyeongsan.kr      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 16:02:25 by donkim            #+#    #+#             */
-/*   Updated: 2026/12/16 16:02:25 by donkim           ###   ########.fr       */
+/*   Created: 2026/12/26 15:05:43 by sulee2            #+#    #+#             */
+/*   Updated: 2026/12/26 15:05:43 by sulee2           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static	void	repeat(t_ps *p, int op, int times)
+/* Position of "rank" in stack s (0 = top). */
+int	find(int *s, int rank)
 {
-	while (times-- > 0)
-		do_op(p, op);
+	int	i;
+
+	i = 0;
+	while (s[i] != rank)
+		i++;
+	return (i);
 }
 
-/* sort the top n (3 or fewer) numbers of a */
+/*
+** Sort only the top n (3 or less) of a. Do not touch the numbers below.
+** If a has only 3 numbers, one ra or rra puts the biggest one last.
+*/
 void	sort_top(t_ps *p, int n)
 {
 	if (n == 3 && p->a[0] > p->a[1] && p->a[0] > p->a[2])
@@ -43,31 +51,26 @@ void	sort_top(t_ps *p, int n)
 		do_op(p, SA);
 }
 
-/* index in a of the number with rank x */
-static int	find(t_ps *p, int x)
-{
-	int	i;
-
-	i = 0;
-	while (p->a[i] != x)
-		i++;
-	return (i);
-}
-
-/* O(n^2) selection sort: send 0, 1, ... to b, sort the last 3, take back */
+/*
+** Selection sort, O(n^2).
+** Send the smallest number to b first, rotating the shorter way.
+** When 3 are left, sort them with sort_top, then bring all of b back.
+** nb (count in b) is also the next smallest rank.
+*/
 void	simple_sort(t_ps *p)
 {
-	int	i;
+	int	op;
 
 	while (p->na > 3)
 	{
-		i = find(p, p->nb);
-		if (i <= p->na / 2)
-			repeat(p, RA, i);
-		else
-			repeat(p, RRA, p->na - i);
+		op = RRA;
+		if (find(p->a, p->nb) <= p->na / 2)
+			op = RA;
+		while (p->a[0] != p->nb)
+			do_op(p, op);
 		do_op(p, PB);
 	}
 	sort_top(p, p->na);
-	repeat(p, PA, p->nb);
+	while (p->nb)
+		do_op(p, PA);
 }

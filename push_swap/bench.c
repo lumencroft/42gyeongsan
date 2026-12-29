@@ -3,24 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: donkim <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: sulee2 <sulee2@student.42gyeongsan.kr      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 16:02:26 by donkim            #+#    #+#             */
-/*   Updated: 2026/12/16 16:02:26 by donkim           ###   ########.fr       */
+/*   Created: 2026/12/26 15:05:43 by sulee2            #+#    #+#             */
+/*   Updated: 2026/12/26 15:05:43 by sulee2           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	err_str(char *s)
-{
-	while (*s)
-	{
-		write(2, s, 1);
-		s++;
-	}
-}
-
+/* Print a number (0 or more) to stderr, first digit first. */
 static void	err_num(int n)
 {
 	char	c;
@@ -31,45 +23,47 @@ static void	err_num(int n)
 	write(2, &c, 1);
 }
 
+/* Strategy name, and the complexity of the level run_sort returned. */
 static void	print_strategy(int strat, int regime)
 {
-	err_str("[bench] strategy: ");
+	put_str(2, "[bench] strategy: ");
 	if (strat == SIMPLE)
-		err_str("Simple");
+		put_str(2, "Simple");
 	else if (strat == MEDIUM)
-		err_str("Medium");
+		put_str(2, "Medium");
 	else if (strat == COMPLEX)
-		err_str("Complex");
+		put_str(2, "Complex");
 	else
-		err_str("Adaptive");
+		put_str(2, "Adaptive");
 	if (regime == SIMPLE)
-		err_str(" / O(n^2)\n");
+		put_str(2, " / O(n^2)\n");
 	else if (regime == MEDIUM)
-		err_str(" / O(n√n)\n");
+		put_str(2, " / O(n√n)\n");
 	else
-		err_str(" / O(n log n)\n");
+		put_str(2, " / O(n log n)\n");
 }
 
+/* Count of each op, on two lines (sa ~ pb, ra ~ rrr). */
 static void	print_ops(t_ps *p)
 {
 	int	i;
 
-	i = 0;
-	while (i < NOPS)
+	i = -1;
+	while (++i < NOPS)
 	{
 		if (i == SA || i == RA)
-			err_str("[bench] ");
-		put_name(2, i);
-		err_str(": ");
+			put_str(2, "[bench] ");
+		put_str(2, op_name(i));
+		put_str(2, ": ");
 		err_num(p->cnt[i]);
 		if (i == PB || i == RRR)
-			err_str("\n");
+			put_str(2, "\n");
 		else
-			err_str(" ");
-		i++;
+			put_str(2, " ");
 	}
 }
 
+/* --bench: disorder (%), strategy, total ops, and each op count. */
 void	print_bench(t_ps *p, int strat, int regime, double d)
 {
 	int	pm;
@@ -78,21 +72,18 @@ void	print_bench(t_ps *p, int strat, int regime, double d)
 
 	pm = (int)(d * 10000 + 0.5);
 	total = 0;
-	i = 0;
-	while (i < NOPS)
-	{
+	i = -1;
+	while (++i < NOPS)
 		total += p->cnt[i];
-		i++;
-	}
-	err_str("[bench] disorder: ");
+	put_str(2, "[bench] disorder: ");
 	err_num(pm / 100);
-	err_str(".");
+	put_str(2, ".");
 	err_num(pm % 100 / 10);
 	err_num(pm % 10);
-	err_str("%\n");
+	put_str(2, "%\n");
 	print_strategy(strat, regime);
-	err_str("[bench] total_ops: ");
+	put_str(2, "[bench] total_ops: ");
 	err_num(total);
-	err_str("\n");
+	put_str(2, "\n");
 	print_ops(p);
 }

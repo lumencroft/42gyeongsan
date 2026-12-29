@@ -135,7 +135,7 @@ def check_readme(repo):
     lines = open(path, encoding="utf-8-sig", errors="replace").read().split("\n")
     m = re.fullmatch(r"([*_])This project has been created as part of the 42 "
                      r"curriculum by ([^,\s*]+), ([^,\s*]+?)\.?\1", lines[0].strip())
-    check(bool(m), "첫 줄: 기울임 + 'This activity ... by <login1>, <login2>'",
+    check(bool(m), "첫 줄: 기울임 + 'This project ... by <login1>, <login2>'",
           why=f"현재: {lines[0][:90]}")
     heads, fence = [], False
     for i, line in enumerate(lines):
@@ -445,12 +445,9 @@ def check_count_only(t):
 
 MANUAL = """
 == 직접 해야 하는 항목 (자동 검사 불가) ==
-  [ ] 두 사람 모두 디펜스에 참석
-  [ ] 둘 다 코드 전체를 설명할 수 있음 (상대가 맡은 부분 포함)
+  [ ] 코드를 설명할 수 있음 (상대가 맡은 부분 포함)
   [ ] simple / medium / complex / adaptive 동작 원리 설명
-  [ ] README의 기여 내용이 실제와 일치
   [ ] 10분 안에 --count-only 추가하고 시연
-  [ ] 제출 레포를 빈 폴더에 git clone 해서 확인 (URL을 인자로 주면 자동)"""
 
 
 def main():

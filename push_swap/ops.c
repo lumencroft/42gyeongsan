@@ -3,31 +3,55 @@
 /*                                                        :::      ::::::::   */
 /*   ops.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: donkim <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: sulee2 <sulee2@student.42gyeongsan.kr      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 16:02:25 by donkim            #+#    #+#             */
-/*   Updated: 2026/12/16 16:02:25 by donkim           ###   ########.fr       */
+/*   Created: 2026/12/26 15:05:43 by sulee2            #+#    #+#             */
+/*   Updated: 2026/12/26 15:05:43 by sulee2           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* every name is padded to 4 chars, so name number `op` starts at op * 4 */
-char	*op_name(int op)
+/* Swap the top two numbers of a stack of size n (sa, sb). */
+static void	swap(int *s, int n)
 {
-	return (&"sa  sb  ss  pa  pb  ra  rb  rr  rra rrb rrr "[op * 4]);
+	int	t;
+
+	if (n < 2)
+		return ;
+	t = s[0];
+	s[0] = s[1];
+	s[1] = t;
 }
 
-int	op_len(int op)
+/* Top goes to bottom (ra, rb): swap neighbors, from top to bottom. */
+static void	rot(int *s, int n)
 {
-	return (2 + (op >= RRA));
+	int	i;
+
+	i = -1;
+	while (++i < n - 1)
+		swap(s + i, 2);
 }
 
-void	put_name(int fd, int op)
+/* Bottom goes to top (rra, rrb): swap neighbors, from bottom to top. */
+static void	rrot(int *s, int n)
 {
-	write(fd, op_name(op), op_len(op));
+	while (--n > 0)
+		swap(s + n - 1, 2);
 }
 
+/* Move the top of "from" to the top of "to" (pa, pb). */
+static void	push(int *from, int *nf, int *to, int *nt)
+{
+	if (!*nf)
+		return ;
+	rrot(to, ++(*nt));
+	to[0] = from[0];
+	rot(from, (*nf)--);
+}
+
+/* Run op without printing. ss, rr, rrr work on both stacks. */
 void	apply(t_ps *p, int op)
 {
 	if (op == SA || op == SS)
@@ -46,12 +70,4 @@ void	apply(t_ps *p, int op)
 		rrot(p->a, p->na);
 	if (op == RRB || op == RRR)
 		rrot(p->b, p->nb);
-}
-
-void	do_op(t_ps *p, int op)
-{
-	apply(p, op);
-	p->cnt[op]++;
-	put_name(1, op);
-	write(1, "\n", 1);
 }

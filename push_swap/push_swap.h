@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: donkim <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: sulee2 <sulee2@student.42gyeongsan.kr      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 16:02:26 by donkim            #+#    #+#             */
-/*   Updated: 2026/12/16 16:02:26 by donkim           ###   ########.fr       */
+/*   Created: 2026/12/26 15:05:43 by sulee2            #+#    #+#             */
+/*   Updated: 2026/12/26 15:05:43 by sulee2           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include <unistd.h>
 # include <limits.h>
 
+/* The 11 operations. NOPS = how many there are. */
 enum e_op
 {
 	SA,
@@ -33,6 +34,7 @@ enum e_op
 	NOPS
 };
 
+/* Sorting strategies. */
 enum e_mode
 {
 	SIMPLE = 1,
@@ -41,7 +43,7 @@ enum e_mode
 	ADAPTIVE
 };
 
-/* the four places a group of numbers can sit (complex.c) */
+/* The 4 places where complex.c keeps numbers: top/bottom of a and b. */
 enum e_end
 {
 	TOP_A,
@@ -50,6 +52,7 @@ enum e_end
 	BOT_B
 };
 
+/* A group of numbers: "size" ranks starting at "lo", kept at place "loc". */
 typedef struct s_seg
 {
 	int	loc;
@@ -57,6 +60,7 @@ typedef struct s_seg
 	int	size;
 }	t_seg;
 
+/* Stacks a and b (index 0 = top), their sizes, and how often each op ran. */
 typedef struct s_ps
 {
 	int	*a;
@@ -66,31 +70,26 @@ typedef struct s_ps
 	int	cnt[NOPS];
 }	t_ps;
 
-/* flags.c */
-int		parse_flags(int argc, char **argv, int *strat, int *bench);
-
-/* setup.c */
-int		parse(t_ps *p, int argc, char **argv, int start);
+/* parse.c */
+int		parse(t_ps *p, char **args);
 double	disorder(t_ps *p);
 
-/* moves.c */
-void	swap(int *s, int n);
-void	rot(int *s, int n);
-void	rrot(int *s, int n);
-void	push(int *from, int *nf, int *to, int *nt);
-
 /* ops.c */
-char	*op_name(int op);
-int		op_len(int op);
-void	put_name(int fd, int op);
 void	apply(t_ps *p, int op);
+
+/* utils.c */
+int		str_len(char *s);
+void	put_str(int fd, char *s);
+int		str_eq(char *a, char *b);
+char	*op_name(int op);
 void	do_op(t_ps *p, int op);
 
 /* simple.c, medium.c, complex.c */
+int		find(int *s, int rank);
+void	sort_top(t_ps *p, int n);
 void	simple_sort(t_ps *p);
 void	chunk_sort(t_ps *p);
 void	quick_sort(t_ps *p);
-void	sort_top(t_ps *p, int n);
 
 /* bench.c */
 void	print_bench(t_ps *p, int strat, int regime, double d);

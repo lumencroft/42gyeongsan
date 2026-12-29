@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   complex.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: donkim <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: sulee2 <sulee2@student.42gyeongsan.kr      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 16:02:25 by donkim            #+#    #+#             */
-/*   Updated: 2026/12/16 16:02:25 by donkim           ###   ########.fr       */
+/*   Created: 2026/12/26 15:05:43 by sulee2            #+#    #+#             */
+/*   Updated: 2026/12/26 15:05:43 by sulee2           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* the next number of the group that sits at this end */
+/* The next number to take from place loc. */
 static int	peek(t_ps *p, int loc)
 {
 	if (loc == TOP_A)
@@ -24,7 +24,10 @@ static int	peek(t_ps *p, int loc)
 	return (p->b[p->nb - 1]);
 }
 
-/* move one number from one end to another */
+/*
+** Move one number from place "from" to place "to" (up to 3 ops).
+** From a bottom: rra/rrb. Change stack: pb/pa. To a bottom: ra/rb.
+*/
 static void	move(t_ps *p, int from, int to)
 {
 	if (from == BOT_A)
@@ -41,7 +44,10 @@ static void	move(t_ps *p, int from, int to)
 		do_op(p, RB);
 }
 
-/* send the large, middle and small third of s to the other three ends */
+/*
+** Split group s into big, middle, small (part[0], [1], [2]) and send
+** them to the 3 places where s is not: k + (k >= s.loc) skips s.loc.
+*/
 static void	split(t_ps *p, t_seg s, t_seg *part)
 {
 	int	i;
@@ -65,7 +71,12 @@ static void	split(t_ps *p, t_seg s, t_seg *part)
 	part[2].lo = s.lo;
 }
 
-/* put the ranks [lo, lo + size) of s, sorted, on top of a */
+/*
+** Sort group s and put it on top of a (recursive).
+** If s is the whole stack, treat it as a top group (saves rotates).
+** 3 or less: bring to the top of a and sort (TOP_A -> TOP_A does nothing).
+** 4 or more: split in 3. Do the big group first, so it lies deepest.
+*/
 static void	quick(t_ps *p, t_seg s)
 {
 	t_seg	part[3];
@@ -78,22 +89,29 @@ static void	quick(t_ps *p, t_seg s)
 	if (s.size <= 3)
 	{
 		i = 0;
-		while (s.loc != TOP_A && i++ < s.size)
+		while (i++ < s.size)
 			move(p, s.loc, TOP_A);
 		sort_top(p, s.size);
-		return ;
 	}
-	split(p, s, part);
-	quick(p, part[0]);
-	quick(p, part[1]);
-	quick(p, part[2]);
+	else
+	{
+		split(p, s, part);
+		quick(p, part[0]);
+		quick(p, part[1]);
+		quick(p, part[2]);
+	}
 }
 
-/* O(n log n) quicksort in three parts, using both ends of both stacks */
+/*
+** 3-way quick sort, O(n log n): start with all of a as one group.
+** With 5 numbers or less, simple sort needs fewer ops.
+*/
 void	quick_sort(t_ps *p)
 {
 	t_seg	all;
 
+	if (p->na <= 5)
+		return (simple_sort(p));
 	all.loc = TOP_A;
 	all.lo = 0;
 	all.size = p->na;
