@@ -7,7 +7,7 @@ class Plant:
         growth_rate: float = 0.8,
     ) -> None:
         self.name = name
-        self.height = float(height)
+        self.height = height
         self.days = days
         self.growth_rate = growth_rate
 
