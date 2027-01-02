@@ -24,7 +24,7 @@ def check_water(liters: int) -> None:
 
 
 def test_plant_error() -> None:
-    print("Testing PlantError...")
+    print("\nTesting PlantError...")
     try:
         check_plant("tomato", True)
     except PlantError as error:
@@ -32,7 +32,7 @@ def test_plant_error() -> None:
 
 
 def test_water_error() -> None:
-    print("Testing WaterError...")
+    print("\nTesting WaterError...")
     try:
         check_water(5)
     except WaterError as error:
@@ -40,7 +40,7 @@ def test_water_error() -> None:
 
 
 def test_garden_errors() -> None:
-    print("Testing catching all garden errors...")
+    print("\nTesting catching all garden errors...")
     try:
         check_plant("tomato", True)
     except GardenError as error:
@@ -56,4 +56,4 @@ if __name__ == "__main__":
     test_plant_error()
     test_water_error()
     test_garden_errors()
-    print("All custom error types work correctly!")
+    print("\nAll custom error types work correctly!")

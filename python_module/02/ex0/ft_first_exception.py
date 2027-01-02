@@ -4,7 +4,7 @@ def input_temperature(temp_str: str) -> int:
 
 def test_temperature() -> None:
     for temp_str in ["25", "abc"]:
-        print(f"Input data is '{temp_str}'")
+        print(f"\nInput data is '{temp_str}'")
         try:
             temperature = input_temperature(temp_str)
             print(f"Temperature is now {temperature}°C")
@@ -15,4 +15,4 @@ def test_temperature() -> None:
 if __name__ == "__main__":
     print("=== Garden Temperature ===")
     test_temperature()
-    print("All tests completed - program didn't crash!")
+    print("\nAll tests completed - program didn't crash!")

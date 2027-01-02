@@ -28,4 +28,4 @@ def test_error_types() -> None:
 if __name__ == "__main__":
     print("=== Garden Error Types Demo ===")
     test_error_types()
-    print("All error types tested successfully!")
+    print("\nAll error types tested successfully!")
