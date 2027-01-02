@@ -69,11 +69,11 @@ class Flower(Plant):
 
     def show(self) -> None:
         super().show()
-        print(f"Color: {self._color}")
+        print(f" Color: {self._color}")
         if self._has_bloomed:
-            print(f"{self._name} is blooming beautifully!")
+            print(f" {self._name} is blooming beautifully!")
         else:
-            print(f"{self._name} has not bloomed yet")
+            print(f" {self._name} has not bloomed yet")
 
 
 class Tree(Plant):
@@ -92,7 +92,7 @@ class Tree(Plant):
 
     def show(self) -> None:
         super().show()
-        print(f"Trunk diameter: {self._trunk_diameter:.1f}cm")
+        print(f" Trunk diameter: {self._trunk_diameter:.1f}cm")
 
 
 class Vegetable(Plant):
@@ -118,8 +118,8 @@ class Vegetable(Plant):
 
     def show(self) -> None:
         super().show()
-        print(f"Harvest season: {self._harvest_season}")
-        print(f"Nutritional value: {round(self._nutritional_value)}")
+        print(f" Harvest season: {self._harvest_season}")
+        print(f" Nutritional value: {round(self._nutritional_value)}")
 
 
 if __name__ == "__main__":
@@ -132,13 +132,13 @@ if __name__ == "__main__":
     rose.bloom()
     rose.show()
 
-    print("=== Tree")
+    print("\n=== Tree")
     oak = Tree("Oak", 200.0, 365, 5.0)
     oak.show()
     print("[asking the oak to produce shade]")
     oak.produce_shade()
 
-    print("=== Vegetable")
+    print("\n=== Vegetable")
     tomato = Vegetable("Tomato", 5.0, 10, "April", 2.1)
     tomato.show()
     print("[make tomato grow and age for 20 days]")
