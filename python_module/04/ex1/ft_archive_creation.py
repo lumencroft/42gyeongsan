@@ -14,6 +14,14 @@ def transform_data(content: str) -> str:
     return transformed
 
 
+def read_user_input(prompt: str) -> str:
+    try:
+        return input(prompt)
+    except (EOFError, KeyboardInterrupt):
+        print()
+        return ""
+
+
 def save_archive(new_filename: str, data: str) -> None:
     print(f"Saving data to '{new_filename}'")
     try:
@@ -24,6 +32,7 @@ def save_archive(new_filename: str, data: str) -> None:
 
     try:
         out_file.write(data)
+        out_file.close()
         print(f"Data saved in file '{new_filename}'.")
     except OSError as error:
         print(f"Error writing to file '{new_filename}': {error}")
@@ -42,23 +51,23 @@ def process_archive(filename: str) -> None:
 
     try:
         content: str = file.read()
+        print("---\n")
+        print(content)
         print("---")
-        print(content, end="")
-        print("---")
-    except OSError as error:
+    except (OSError, UnicodeDecodeError) as error:
         print(f"Error reading file '{filename}': {error}")
         return
     finally:
         file.close()
-    print(f"File '{filename}' closed.")
+    print(f"File '{filename}' closed.\n")
 
     transformed: str = transform_data(content)
     print("Transform data:")
-    print("---")
-    print(transformed, end="")
+    print("---\n")
+    print(transformed)
     print("---")
 
-    new_filename: str = input("Enter new file name (or empty): ")
+    new_filename: str = read_user_input("Enter new file name (or empty): ")
     if len(new_filename) == 0:
         print("Not saving data.")
         return

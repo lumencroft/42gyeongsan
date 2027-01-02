@@ -2,7 +2,7 @@ import sys
 
 print("=== Inventory System Analysis ===")
 
-inventory = {}
+inventory: dict[str, int] = {}
 for arg in sys.argv[1:]:
     parts = arg.split(":")
     if len(parts) != 2 or not parts[0]:

@@ -13,14 +13,14 @@ def recover_ancient_text(filename: str) -> None:
 
     try:
         content: str = file.read()
+        print("---\n")
+        print(content)
         print("---")
-        print(content, end="")
-        print("---")
-    except OSError as error:
+    except (OSError, UnicodeDecodeError) as error:
         print(f"Error reading file '{filename}': {error}")
     finally:
         file.close()
-        print(f"File '{filename}' closed")
+        print(f"File '{filename}' closed.")
 
 
 def main() -> None:
